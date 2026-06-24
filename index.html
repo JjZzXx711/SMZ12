@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#07080f">
+<title>SMZ Logistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080f;--panel:#0d0f1a;--card:#111422;--card2:#161929;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --accent:#2563eb;--accent-h:#1d4ed8;
+  --accent-g:linear-gradient(135deg,#2563eb,#7c3aed);
+  --new:#3b82f6;--transit:#f59e0b;--done:#10b981;--red:#ef4444;
+  --text:#f1f3ff;--text2:#6b7280;--text3:#374151;
+  --r:14px;--r-sm:8px;--shadow:0 4px 24px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;overflow-x:hidden}
+.screen{display:none;min-height:100vh;flex-direction:column}
+.screen.active{display:flex}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* LOGIN */
+#screen-login{align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(37,99,235,.12) 0%,transparent 70%),var(--bg);min-height:100vh}
+.login-wrap{width:100%;max-width:400px}
+.login-brand{text-align:center;margin-bottom:32px}
+.login-brand-mark{display:inline-flex;align-items:center;justify-content:center;
+  width:72px;height:72px;margin-bottom:14px}
+.login-brand h1{font-size:22px;font-weight:800;letter-spacing:-.4px}
+.login-brand p{font-size:12px;color:var(--text2);margin-top:4px;letter-spacing:.3px;text-transform:uppercase}
+.login-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.rtabs{display:flex;border-bottom:1px solid var(--border)}
+.rtab{flex:1;padding:14px;text-align:center;font-size:13px;font-weight:600;color:var(--text2);
+  cursor:pointer;transition:all .2s;border-bottom:2px solid transparent;margin-bottom:-1px}
+.rtab.active{color:var(--text);border-bottom-color:var(--accent)}
+.login-body{padding:24px}
+.add-mgr-row{display:flex;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+.add-mgr-row input{flex:1}
+.add-mgr-btn{padding:0 14px;height:42px;background:transparent;border:1px solid var(--border2);
+  border-radius:var(--r-sm);color:var(--text2);font-family:inherit;font-size:13px;font-weight:600;
+  cursor:pointer;white-space:nowrap;transition:all .15s}
+.add-mgr-btn:hover{border-color:var(--accent);color:var(--accent)}
+.login-hint{font-size:11px;color:var(--text2);text-align:center;margin-top:10px}
+
+/* FORMS */
+.fgroup{margin-bottom:14px}
+.flabel{display:block;font-size:11px;font-weight:600;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px}
+.fctrl{width:100%;padding:11px 13px;background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--r-sm);color:var(--text);font-family:inherit;font-size:14px;
+  transition:border-color .15s,box-shadow .15s;height:42px}
+.fctrl:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.fctrl::placeholder{color:var(--text3)}
+select.fctrl{cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+
+/* SEARCH BAR */
+.search-bar{position:relative;margin-bottom:14px}
+.search-bar input{padding-left:36px;background:var(--card);border-color:var(--border)}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text2);font-size:15px;pointer-events:none}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:0 18px;height:42px;border-radius:var(--r-sm);border:none;
+  font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-full{width:100%}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-h)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.btn-ghost:hover{background:var(--card2);color:var(--text);border-color:var(--border2)}
+.btn-danger{background:rgba(239,68,68,.12);color:#f87171;border:1px solid rgba(239,68,68,.2)}
+.btn-danger:hover{background:rgba(239,68,68,.2)}
+.btn-green{background:rgba(16,185,129,.12);color:#34d399;border:1px solid rgba(16,185,129,.2)}
+.btn-green:hover{background:rgba(16,185,129,.2)}
+.btn-sm{height:34px;padding:0 12px;font-size:12px}
+.btn:disabled{opacity:.4;cursor:not-allowed;pointer-events:none}
+
+/* HEADER */
+.header{background:var(--panel);border-bottom:1px solid var(--border);
+  padding:0 16px;height:58px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
+.hbrand{display:flex;align-items:center;gap:10px}
+.hmark{width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.htitle{font-size:15px;font-weight:700;letter-spacing:-.2px}
+.hsub{font-size:10px;color:var(--text2);margin-top:1px;letter-spacing:.2px}
+
+/* CONTENT */
+.content{flex:1;padding:16px;overflow-y:auto;max-width:680px;width:100%;margin:0 auto}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 12px}
+.stat-val{font-size:24px;font-weight:800;line-height:1;letter-spacing:-.5px}
+.stat-lbl{font-size:11px;color:var(--text2);margin-top:4px;font-weight:500}
+.stat-transit .stat-val{color:var(--transit)}
+.stat-done .stat-val{color:var(--done)}
+
+/* FILTERS */
+.filters{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filt{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;
+  color:var(--text2);font-size:12px;font-family:inherit;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap}
+.filt:hover{border-color:var(--border2);color:var(--text)}
+.filt.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ORDER CARD */
+.ocard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  margin-bottom:10px;overflow:hidden;transition:border-color .2s}
+.ocard:hover{border-color:var(--border2)}
+.ocard-top{padding:14px 16px 12px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ocard-num{font-size:10px;font-weight:700;color:var(--text2);letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px}
+.ocard-dir{font-size:16px;font-weight:700;letter-spacing:-.2px;line-height:1.2}
+
+/* TRUCKS PROGRESS */
+.trucks-row{display:flex;align-items:center;gap:8px;margin-top:6px}
+.trucks-label{font-size:11px;color:var(--text2)}
+.trucks-bar{flex:1;height:5px;background:var(--border2);border-radius:3px;overflow:hidden;max-width:100px}
+.trucks-fill{height:100%;border-radius:3px;transition:width .4s ease;background:var(--done)}
+.trucks-fill.partial{background:var(--transit)}
+.trucks-fill.empty{background:var(--text3)}
+.trucks-count{font-size:11px;font-weight:700}
+.trucks-count.full{color:var(--done)}
+.trucks-count.partial{color:var(--transit)}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:20px;
+  font-size:11px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.badge-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.badge-new{background:rgba(59,130,246,.12);color:#60a5fa}
+.badge-new .badge-dot{background:#3b82f6}
+.badge-transit{background:rgba(245,158,11,.12);color:#fbbf24}
+.badge-transit .badge-dot{background:#f59e0b}
+.badge-done{background:rgba(16,185,129,.12);color:#34d399}
+.badge-done .badge-dot{background:#10b981}
+
+.ocard-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--border)}
+.ocard-field{padding:10px 16px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ocard-field:nth-child(even){border-right:none}
+.ocard-field:nth-last-child(-n+2){border-bottom:none}
+.ofield-lbl{font-size:10px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.ofield-val{font-size:13px;font-weight:500;word-break:break-word}
+.ocard-foot{padding:10px 16px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;background:var(--card2)}
+.ocard-mgr{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)}
+.mgr-avatar{width:22px;height:22px;border-radius:50%;background:var(--accent-g);
+  display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0}
+.ocard-date{font-size:11px;color:var(--text3)}
+
+/* SECTION */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;margin-top:4px}
+.sec-title{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.8px}
+
+/* ADMIN TABS */
+.atabs{display:flex;gap:0;background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:4px;margin-bottom:20px}
+.atab{flex:1;text-align:center;padding:9px;border-radius:10px;cursor:pointer;
+  font-size:12px;font-weight:600;color:var(--text2);transition:all .2s}
+.atab.active{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.3)}
+
+/* NOTIF BADGE */
+.notif-wrap{position:relative;display:inline-flex}
+.notif-dot{position:absolute;top:-4px;right:-4px;width:8px;height:8px;
+  background:var(--red);border-radius:50%;border:2px solid var(--panel)}
+
+/* MANAGER ROW */
+.mgr-row{display:flex;align-items:center;justify-content:space-between;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:12px 14px;margin-bottom:8px;transition:border-color .15s}
+.mgr-row:hover{border-color:var(--border2)}
+.mgr-info{display:flex;align-items:center;gap:10px}
+.mgr-av{width:36px;height:36px;border-radius:50%;background:var(--accent-g);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.mgr-name{font-size:14px;font-weight:600}
+.mgr-cnt{font-size:11px;color:var(--text2);margin-top:2px}
+
+/* NOTIFICATION ITEMS */
+.notif-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:12px 14px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.notif-item.unread{border-left:3px solid var(--accent)}
+.notif-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.notif-body{}
+.notif-text{font-size:13px;font-weight:500}
+.notif-time{font-size:11px;color:var(--text2);margin-top:3px}
+
+/* MODAL */
+.moverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;
+  align-items:flex-end;justify-content:center;backdrop-filter:blur(3px)}
+.moverlay.active{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:var(--r) var(--r) 0 0;
+  width:100%;max-width:520px;max-height:92vh;overflow-y:auto;padding:20px 20px 32px;
+  animation:slideUp .25s cubic-bezier(.32,.72,0,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-drag{width:36px;height:4px;border-radius:2px;background:var(--border2);margin:0 auto 20px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.modal-title{font-size:17px;font-weight:700;letter-spacing:-.2px}
+.modal-close{width:32px;height:32px;border-radius:50%;background:var(--card2);border:1px solid var(--border);
+  color:var(--text2);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.modal-close:hover{background:var(--border2);color:var(--text)}
+.modal-footer{display:flex;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+
+/* STEP LABEL */
+.step-lbl{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.step-num{width:18px;height:18px;border-radius:50%;background:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;flex-shrink:0}
+.step-text{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.5px}
+
+/* STATUS OPTS */
+.status-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px}
+.sopt{padding:10px 8px;border-radius:var(--r-sm);border:1px solid var(--border);
+  background:transparent;cursor:pointer;text-align:center;transition:all .15s;font-family:inherit}
+.sopt-dot{width:8px;height:8px;border-radius:50%;margin:0 auto 5px}
+.sopt-txt{font-size:11px;font-weight:600;color:var(--text2)}
+.sopt.s-new{border-color:var(--new);background:rgba(59,130,246,.1)}
+.sopt.s-new .sopt-txt{color:#60a5fa}
+.sopt.s-transit{border-color:var(--transit);background:rgba(245,158,11,.1)}
+.sopt.s-transit .sopt-txt{color:#fbbf24}
+.sopt.s-done{border-color:var(--done);background:rgba(16,185,129,.1)}
+.sopt.s-done .sopt-txt{color:#34d399}
+
+/* EMPTY / LOADER */
+.empty{text-align:center;padding:56px 24px;color:var(--text2)}
+.empty-icon{font-size:40px;margin-bottom:12px;opacity:.4}
+.empty-txt{font-size:14px;font-weight:500}
+.empty-sub{font-size:12px;color:var(--text3);margin-top:4px}
+.loader{text-align:center;padding:40px}
+.spin{width:28px;height:28px;border:2.5px solid var(--border);border-top-color:var(--accent);
+  border-radius:50%;animation:spin .65s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-txt{font-size:12px;color:var(--text2)}
+
+/* FAB */
+.fab{position:fixed;bottom:24px;right:20px;width:54px;height:54px;border-radius:50%;
+  background:var(--accent-g);border:none;color:#fff;font-size:22px;cursor:pointer;z-index:150;
+  box-shadow:0 4px 20px rgba(37,99,235,.4),0 0 0 1px rgba(37,99,235,.3);
+  display:flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s}
+.fab:hover{transform:scale(1.06);box-shadow:0 6px 28px rgba(37,99,235,.5)}
+.fab:active{transform:scale(.97)}
+
+/* TOAST */
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(20px);
+  opacity:0;pointer-events:none;background:var(--card2);border:1px solid var(--border2);
+  border-radius:10px;padding:10px 18px;font-size:13px;font-weight:500;z-index:999;
+  white-space:nowrap;box-shadow:0 8px 32px rgba(0,0,0,.5);transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{border-color:rgba(16,185,129,.4);color:#34d399}
+.toast.err{border-color:rgba(239,68,68,.4);color:#f87171}
+
+.div{border:none;border-top:1px solid var(--border);margin:18px 0}
+
+/* INPUT NUMBER */
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+
+/* ORDER NUMBER highlight */
+.order-num-badge{
+  display:inline-block;padding:2px 8px;border-radius:4px;
+  background:rgba(37,99,235,.15);color:#7ba7ff;
+  font-size:11px;font-weight:700;letter-spacing:.5px;
+}
+
+/* TOOLBAR ROW */
+.toolbar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.toolbar-right{margin-left:auto}
+</style>
+</head>
+<body>
+
+<!-- ══ LOGIN ══ -->
+<div id="screen-login" class="screen active">
+  <div class="login-wrap">
+    <div class="login-brand">
+      <div class="login-brand-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="72" height="72">
+          <defs>
+            <linearGradient id="gr" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e63329"/><stop offset="100%" stop-color="#c0201a"/></linearGradient>
+            <linearGradient id="gg" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#d0d0d0"/><stop offset="100%" stop-color="#909090"/></linearGradient>
+            <linearGradient id="gb" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1a2840"/><stop offset="100%" stop-color="#253552"/></linearGradient>
+          </defs>
+          <path d="M 18 72 C 6 100, 14 140, 44 162 L 50 156 C 22 136, 16 98, 28 72 Z" fill="url(#gg)" opacity="0.5"/>
+          <path d="M 32 56 C 16 86, 22 132, 56 158 L 62 152 C 30 128, 26 84, 42 56 Z" fill="url(#gg)" opacity="0.65"/>
+          <path d="M 48 44 C 28 76, 36 126, 72 154 L 78 148 C 44 122, 36 74, 58 44 Z" fill="url(#gg)" opacity="0.82"/>
+          <path d="M 66 36 C 42 68, 52 120, 90 150 L 96 144 C 60 116, 50 66, 76 36 Z" fill="url(#gg)" opacity="1.0"/>
+          <path d="M 100 22 C 136 18, 172 38, 180 68 L 174 72 C 166 44, 132 26, 100 30 Z" fill="url(#gr)" opacity="0.5"/>
+          <path d="M 100 36 C 138 30, 174 52, 180 84 L 174 88 C 168 58, 134 38, 100 44 Z" fill="url(#gr)" opacity="0.68"/>
+          <path d="M 100 50 C 140 44, 174 68, 178 100 L 172 102 C 168 72, 136 50, 100 58 Z" fill="url(#gr)" opacity="0.85"/>
+          <path d="M 100 64 C 140 58, 172 84, 174 116 L 168 118 C 166 88, 136 66, 100 72 Z" fill="url(#gr)" opacity="1.0"/>
+          <path d="M 170 148 C 154 176, 110 188, 68 178 L 70 172 C 110 182, 150 170, 166 144 Z" fill="url(#gb)" opacity="0.5"/>
+          <path d="M 168 134 C 154 166, 106 182, 60 170 L 62 164 C 106 176, 150 160, 164 130 Z" fill="url(#gb)" opacity="0.68"/>
+          <path d="M 166 120 C 152 154, 102 174, 52 162 L 54 156 C 102 168, 148 148, 162 116 Z" fill="url(#gb)" opacity="0.85"/>
+          <path d="M 162 106 C 150 142, 98 166, 44 152 L 46 146 C 98 160, 146 136, 158 102 Z" fill="url(#gb)" opacity="1.0"/>
+        </svg>
+      </div>
+      <h1>SMZ Logistics</h1>
+      <p>Система управления заявками</p>
+    </div>
+    <div class="login-card">
+      <div class="rtabs">
+        <div class="rtab active" id="tab-mgr" onclick="setRole('manager')">Менеджер</div>
+        <div class="rtab" id="tab-adm" onclick="setRole('admin')">Администратор</div>
+      </div>
+      <div class="login-body">
+        <div id="pane-manager">
+          <div class="fgroup">
+            <label class="flabel">Менеджер</label>
+            <select class="fctrl" id="manager-select"><option value="">— загрузка... —</option></select>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="loginManager()">Войти в систему</button>
+          <div class="add-mgr-row">
+            <input type="text" class="fctrl" id="quick-mgr-input" placeholder="Имя нового менеджера">
+            <button class="add-mgr-btn" onclick="quickAddManager()">+ Добавить</button>
+          </div>
+          <div class="login-hint">Нет в списке? Добавьте своё имя выше</div>
+        </div>
+        <div id="pane-admin" style="display:none">
+          <div class="fgroup">
+            <label class="flabel">Пароль</label>
+            <input type="password" class="fctrl" id="admin-pw" placeholder="Введите пароль" onkeydown="if(event.key==='Enter')loginAdmin()">
+          </div>
+          <button class="btn btn-primary btn-full" onclick="loginAdmin()">Войти</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MANAGER SCREEN ══ -->
+<div id="screen-manager" class="screen">
+  <div class="header">
+    <div class="hbrand">
+      <div class="hmark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="34" height="34">
+          <defs>
+            <linearGradient id="gr2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e63329"/><stop offset="100%" stop-color="#c0201a"/></linearGradient>
+            <linearGradient id="gg2" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#d0d0d0"/><stop offset="100%" stop-color="#909090"/></linearGradient>
+            <linearGradient id="gb2" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1a2840"/><stop offset="100%" stop-color="#253552"/></linearGradient>
+          </defs>
+          <path d="M 18 72 C 6 100, 14 140, 44 162 L 50 156 C 22 136, 16 98, 28 72 Z" fill="url(#gg2)" opacity="0.5"/>
+          <path d="M 32 56 C 16 86, 22 132, 56 158 L 62 152 C 30 128, 26 84, 42 56 Z" fill="url(#gg2)" opacity="0.65"/>
+          <path d="M 48 44 C 28 76, 36 126, 72 154 L 78 148 C 44 122, 36 74, 58 44 Z" fill="url(#gg2)" opacity="0.82"/>
+          <path d="M 66 36 C 42 68, 52 120, 90 150 L 96 144 C 60 116, 50 66, 76 36 Z" fill="url(#gg2)" opacity="1.0"/>
+          <path d="M 100 22 C 136 18, 172 38, 180 68 L 174 72 C 166 44, 132 26, 100 30 Z" fill="url(#gr2)" opacity="0.5"/>
+          <path d="M 100 36 C 138 30, 174 52, 180 84 L 174 88 C 168 58, 134 38, 100 44 Z" fill="url(#gr2)" opacity="0.68"/>
+          <path d="M 100 50 C 140 44, 174 68, 178 100 L 172 102 C 168 72, 136 50, 100 58 Z" fill="url(#gr2)" opacity="0.85"/>
+          <path d="M 100 64 C 140 58, 172 84, 174 116 L 168 118 C 166 88, 136 66, 100 72 Z" fill="url(#gr2)" opacity="1.0"/>
+          <path d="M 170 148 C 154 176, 110 188, 68 178 L 70 172 C 110 182, 150 170, 166 144 Z" fill="url(#gb2)" opacity="0.5"/>
+          <path d="M 168 134 C 154 166, 106 182, 60 170 L 62 164 C 106 176, 150 160, 164 130 Z" fill="url(#gb2)" opacity="0.68"/>
+          <path d="M 166 120 C 152 154, 102 174, 52 162 L 54 156 C 102 168, 148 148, 162 116 Z" fill="url(#gb2)" opacity="0.85"/>
+          <path d="M 162 106 C 150 142, 98 166, 44 152 L 46 146 C 98 160, 146 136, 158 102 Z" fill="url(#gb2)" opacity="1.0"/>
+        </svg>
+      </div>
+      <div>
+        <div class="htitle">SMZ Logistics</div>
+        <div class="hsub" id="mgr-label">Менеджер</div>
+      </div>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Выйти</button>
+  </div>
+  <div class="content">
+    <div class="stats">
+      <div class="stat"><div class="stat-val" id="sm-all">—</div><div class="stat-lbl">Всего</div></div>
+      <div class="stat stat-transit"><div class="stat-val" id="sm-tr">—</div><div class="stat-lbl">В пути</div></div>
+      <div class="stat stat-done"><div class="stat-val" id="sm-dn">—</div><div class="stat-lbl">Отгружено</div></div>
+    </div>
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="fctrl" id="mgr-search" placeholder="Поиск по направлению или номеру заявки..." oninput="renderMgrOrders()">
+    </div>
+    <div class="filters">
+      <button class="filt on" onclick="mgrFilter('all',this)">Все</button>
+      <button class="filt" onclick="mgrFilter('new',this)">Новые</button>
+      <button class="filt" onclick="mgrFilter('in_transit',this)">В пути</button>
+      <button class="filt" onclick="mgrFilter('delivered',this)">Отгружено</button>
+    </div>
+    <div id="mgr-list"><div class="loader"><div class="spin"></div><div class="loader-txt">Загрузка заявок...</div></div></div>
+  </div>
+  <button class="fab" onclick="openNewOrder()">＋</button>
+</div>
+
+<!-- ══ ADMIN SCREEN ══ -->
+<div id="screen-admin" class="screen">
+  <div class="header">
+    <div class="hbrand">
+      <div class="hmark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="34" height="34">
+          <defs>
+            <linearGradient id="gr3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e63329"/><stop offset="100%" stop-color="#c0201a"/></linearGradient>
+            <linearGradient id="gg3" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#d0d0d0"/><stop offset="100%" stop-color="#909090"/></linearGradient>
+            <linearGradient id="gb3" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1a2840"/><stop offset="100%" stop-color="#253552"/></linearGradient>
+          </defs>
+          <path d="M 18 72 C 6 100, 14 140, 44 162 L 50 156 C 22 136, 16 98, 28 72 Z" fill="url(#gg3)" opacity="0.5"/>
+          <path d="M 32 56 C 16 86, 22 132, 56 158 L 62 152 C 30 128, 26 84, 42 56 Z" fill="url(#gg3)" opacity="0.65"/>
+          <path d="M 48 44 C 28 76, 36 126, 72 154 L 78 148 C 44 122, 36 74, 58 44 Z" fill="url(#gg3)" opacity="0.82"/>
+          <path d="M 66 36 C 42 68, 52 120, 90 150 L 96 144 C 60 116, 50 66, 76 36 Z" fill="url(#gg3)" opacity="1.0"/>
+          <path d="M 100 22 C 136 18, 172 38, 180 68 L 174 72 C 166 44, 132 26, 100 30 Z" fill="url(#gr3)" opacity="0.5"/>
+          <path d="M 100 36 C 138 30, 174 52, 180 84 L 174 88 C 168 58, 134 38, 100 44 Z" fill="url(#gr3)" opacity="0.68"/>
+          <path d="M 100 50 C 140 44, 174 68, 178 100 L 172 102 C 168 72, 136 50, 100 58 Z" fill="url(#gr3)" opacity="0.85"/>
+          <path d="M 100 64 C 140 58, 172 84, 174 116 L 168 118 C 166 88, 136 66, 100 72 Z" fill="url(#gr3)" opacity="1.0"/>
+          <path d="M 170 148 C 154 176, 110 188, 68 178 L 70 172 C 110 182, 150 170, 166 144 Z" fill="url(#gb3)" opacity="0.5"/>
+          <path d="M 168 134 C 154 166, 106 182, 60 170 L 62 164 C 106 176, 150 160, 164 130 Z" fill="url(#gb3)" opacity="0.68"/>
+          <path d="M 166 120 C 152 154, 102 174, 52 162 L 54 156 C 102 168, 148 148, 162 116 Z" fill="url(#gb3)" opacity="0.85"/>
+          <path d="M 162 106 C 150 142, 98 166, 44 152 L 46 146 C 98 160, 146 136, 158 102 Z" fill="url(#gb3)" opacity="1.0"/>
+        </svg>
+      </div>
+      <div>
+        <div class="htitle">SMZ Admin</div>
+        <div class="hsub">Панель управления</div>
+      </div>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">Выйти</button>
+  </div>
+  <div class="content">
+    <div class="atabs">
+      <div class="atab active" onclick="aTab('orders',this)">📋 Заявки</div>
+      <div class="atab" onclick="aTab('notifs',this)" id="atab-notifs-btn">🔔 Уведомления</div>
+      <div class="atab" onclick="aTab('managers',this)">👥 Менеджеры</div>
+    </div>
+
+    <!-- ORDERS TAB -->
+    <div id="atab-orders">
+      <div class="stats">
+        <div class="stat"><div class="stat-val" id="sa-all">—</div><div class="stat-lbl">Всего</div></div>
+        <div class="stat stat-transit"><div class="stat-val" id="sa-tr">—</div><div class="stat-lbl">В пути</div></div>
+        <div class="stat stat-done"><div class="stat-val" id="sa-dn">—</div><div class="stat-lbl">Отгружено</div></div>
+      </div>
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="fctrl" id="adm-search" placeholder="Поиск по направлению или номеру заявки..." oninput="renderAdmOrders()">
+      </div>
+      <div class="toolbar">
+        <button class="filt on" onclick="admFilter('all',this)">Все</button>
+        <button class="filt" onclick="admFilter('new',this)">Новые</button>
+        <button class="filt" onclick="admFilter('in_transit',this)">В пути</button>
+        <button class="filt" onclick="admFilter('delivered',this)">Отгружено</button>
+        <div class="toolbar-right">
+          <button class="btn btn-green btn-sm" onclick="exportExcel()">⬇ Excel</button>
+        </div>
+      </div>
+      <div id="adm-list"><div class="loader"><div class="spin"></div><div class="loader-txt">Загрузка...</div></div></div>
+    </div>
+
+    <!-- NOTIFS TAB -->
+    <div id="atab-notifs" style="display:none">
+      <div class="sec-head">
+        <span class="sec-title">Уведомления</span>
+        <button class="btn btn-ghost btn-sm" onclick="clearNotifs()">Очистить все</button>
+      </div>
+      <div id="notif-list"><div class="empty"><div class="empty-icon">🔔</div><div class="empty-txt">Нет уведомлений</div></div></div>
+    </div>
+
+    <!-- MANAGERS TAB -->
+    <div id="atab-managers" style="display:none">
+      <div class="sec-head">
+        <span class="sec-title">Менеджеры</span>
+        <span class="sec-title" id="mgr-count" style="color:var(--text3)"></span>
+      </div>
+      <div id="adm-mgr-list"><div class="loader"><div class="spin"></div></div></div>
+      <hr class="div">
+      <div class="sec-title" style="margin-bottom:12px">Добавить менеджера</div>
+      <div style="display:flex;gap:8px">
+        <input type="text" class="fctrl" id="new-mgr-name" placeholder="Имя менеджера" style="flex:1">
+        <button class="btn btn-primary" onclick="addManager()">Добавить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: NEW ORDER ══ -->
+<div class="moverlay" id="m-new">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <div class="modal-head">
+      <div class="modal-title">Новая заявка</div>
+      <button class="modal-close" onclick="closeM('m-new')">✕</button>
+    </div>
+    <div class="fgroup">
+      <div class="step-lbl"><div class="step-num">1</div><span class="step-text">Направление</span></div>
+      <input type="text" class="fctrl" id="f1" placeholder="Напр. Ташкент → Алматы">
+    </div>
+    <div class="fgroup">
+      <div class="step-lbl"><div class="step-num">2</div><span class="step-text">Количество машин</span></div>
+      <input type="number" class="fctrl" id="f-trucks" placeholder="Напр. 5" min="1">
+    </div>
+    <div class="fgroup">
+      <div class="step-lbl"><div class="step-num">3</div><span class="step-text">Растаможка</span></div>
+      <input type="text" class="fctrl" id="f2" placeholder="Страна / таможенный пост">
+    </div>
+    <div class="fgroup">
+      <div class="step-lbl"><div class="step-num">4</div><span class="step-text">Спецификация</span></div>
+      <input type="text" class="fctrl" id="f3" placeholder="Марка, толщина, объём...">
+    </div>
+    <div class="fgroup">
+      <div class="step-lbl"><div class="step-num">5</div><span class="step-text">Срок поставки</span></div>
+      <input type="text" class="fctrl" id="f4" placeholder="Напр. 15.07.2025">
+    </div>
+    <div class="fgroup">
+      <div class="step-lbl"><div class="step-num">6</div><span class="step-text">Цена за доставку</span></div>
+      <input type="text" class="fctrl" id="f5" placeholder="USD / UZS">
+    </div>
+    <div class="fgroup">
+      <div class="step-lbl"><div class="step-num">7</div><span class="step-text">Менеджер</span></div>
+      <input type="text" class="fctrl" id="f6" readonly style="opacity:.5">
+    </div>
+    <button class="btn btn-primary btn-full" id="btn-save" onclick="saveOrder()" style="margin-top:4px">Создать заявку</button>
+  </div>
+</div>
+
+<!-- ══ MODAL: EDIT ORDER (ADMIN) ══ -->
+<div class="moverlay" id="m-edit">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <div class="modal-head">
+      <div class="modal-title">Редактировать заявку</div>
+      <button class="modal-close" onclick="closeM('m-edit')">✕</button>
+    </div>
+    <div class="fgroup">
+      <label class="flabel">Статус</label>
+      <div class="status-opts">
+        <button class="sopt" id="sopt-new" onclick="pickStatus('new')">
+          <div class="sopt-dot" style="background:var(--new)"></div><div class="sopt-txt">Новый</div>
+        </button>
+        <button class="sopt" id="sopt-transit" onclick="pickStatus('in_transit')">
+          <div class="sopt-dot" style="background:var(--transit)"></div><div class="sopt-txt">В пути</div>
+        </button>
+        <button class="sopt" id="sopt-done" onclick="pickStatus('delivered')">
+          <div class="sopt-dot" style="background:var(--done)"></div><div class="sopt-txt">Отгружен</div>
+        </button>
+      </div>
+    </div>
+    <div class="fgroup">
+      <label class="flabel">Номера заявок <span id="trucks-counter" style="color:var(--transit);font-size:11px;margin-left:6px"></span></label>
+      <div id="order-nums-list" style="margin-bottom:8px"></div>
+      <div style="display:flex;gap:8px">
+        <input type="text" class="fctrl" id="e-ordernum-input" placeholder="Напр. 000030591" style="flex:1;font-family:monospace;letter-spacing:.5px">
+        <button class="btn btn-primary btn-sm" onclick="addOrderNum()" style="white-space:nowrap">+ Добавить</button>
+      </div>
+      <div style="font-size:11px;color:var(--text2);margin-top:6px">Каждый номер = 1 машина. Статус → «В пути» автоматически.</div>
+    </div>
+    <div class="fgroup">
+      <div class="step-lbl"><div class="step-num">1</div><span class="step-text">Направление</span></div>
+      <input type="text" class="fctrl" id="e1">
+    </div>
+    <div class="fgroup">
+      <div class="step-lbl"><div class="step-num">2</div><span class="step-text">Количество машин</span></div>
+      <input type="number" class="fctrl" id="e-trucks" min="1" oninput="renderOrderNums()">
+    </div>
+    <div class="fgroup">
+      <div class="step-lbl"><div class="step-num">3</div><span class="step-text">Растаможка</span></div>
+      <input type="text" class="fctrl" id="e2">
+    </div>
+    <div class="fgroup">
+      <div class="step-lbl"><div class="step-num">4</div><span class="step-text">Спецификация</span></div>
+      <input type="text" class="fctrl" id="e3">
+    </div>
+    <div class="fgroup">
+      <div class="step-lbl"><div class="step-num">5</div><span class="step-text">Срок поставки</span></div>
+      <input type="text" class="fctrl" id="e4">
+    </div>
+    <div class="fgroup">
+      <div class="step-lbl"><div class="step-num">6</div><span class="step-text">Цена за доставку</span></div>
+      <input type="text" class="fctrl" id="e5">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" style="flex:1" onclick="updateOrder()">Сохранить</button>
+      <button class="btn btn-danger" onclick="deleteOrder()">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const SB   = 'https://rxrvhldvnwdezyxitpei.supabase.co';
+const KEY  = 'sb_publishable_Mf3DZfYreVsUduF0gPss4g_MLJey15e';
+const PASS = 'smz2025';
+const TG_TOKEN = '8683137023:AAEf0FZn6NshAngltRbxjW118-9NAIaUeHo';
+const TG_ADMIN_IDS = ['7262588185', '1132341994'];
+
+let user       = null;
+let orders     = [];
+let managers   = [];
+let mgrFilt    = 'all';
+let admFilt    = 'all';
+let editId     = null;
+let editStatus = 'new';
+// Safe localStorage for iOS private mode
+function lsGet(k, def='[]') { try { return localStorage.getItem(k)||def; } catch(e){ return def; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch(e){} }
+let notifs = JSON.parse(lsGet('smz_notifs','[]'));
+
+/* ── API ── */
+async function api(method, path, body) {
+  const r = await fetch(SB+'/rest/v1/'+path,{
+    method,
+    headers:{apikey:KEY,Authorization:`Bearer ${KEY}`,'Content-Type':'application/json',Prefer:'return=representation'},
+    body:body?JSON.stringify(body):undefined
+  });
+  const t = await r.text();
+  if(!r.ok) throw new Error(t);
+  return t?JSON.parse(t):null;
+}
+
+/* ── TELEGRAM NOTIFY ── */
+async function tgNotify(text) {
+  const url = `https://api.telegram.org/bot${TG_TOKEN}/sendMessage`;
+  for(const chatId of TG_ADMIN_IDS){
+    try {
+      const r = await fetch(url, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({chat_id: chatId, text, parse_mode:'HTML'})
+      });
+      if(!r.ok) throw new Error('not ok');
+    } catch(e){
+      try {
+        await fetch(url, {
+          method:'POST',
+          mode:'no-cors',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({chat_id: chatId, text, parse_mode:'HTML'})
+        });
+      } catch(e2){ console.error('TG failed for', chatId, e2); }
+    }
+  }
+}
+
+function addNotif(text, icon='📋') {
+  const n = {id:Date.now(), text, icon, time:new Date().toISOString(), read:false};
+  notifs.unshift(n);
+  if(notifs.length>50) notifs.pop();
+  lsSet('smz_notifs', JSON.stringify(notifs));
+  updateNotifBadge();
+}
+
+function updateNotifBadge() {
+  const unread = notifs.filter(n=>!n.read).length;
+  const btn = document.getElementById('atab-notifs-btn');
+  if(unread>0) btn.textContent = `🔔 Уведомления (${unread})`;
+  else btn.textContent = '🔔 Уведомления';
+}
+
+function renderNotifs() {
+  notifs.forEach(n=>n.read=true);
+  localStorage.setItem('smz_notifs',JSON.stringify(notifs));
+  updateNotifBadge();
+  const el = document.getElementById('notif-list');
+  if(!notifs.length){
+    el.innerHTML='<div class="empty"><div class="empty-icon">🔔</div><div class="empty-txt">Нет уведомлений</div></div>';
+    return;
+  }
+  el.innerHTML = notifs.map(n=>`
+    <div class="notif-item ${n.read?'':'unread'}">
+      <div class="notif-icon">${n.icon}</div>
+      <div class="notif-body">
+        <div class="notif-text">${n.text}</div>
+        <div class="notif-time">${fmtDateTime(n.time)}</div>
+      </div>
+    </div>`).join('');
+}
+
+function clearNotifs() {
+  notifs=[];
+  lsSet('smz_notifs','[]');
+  updateNotifBadge();
+  renderNotifs();
+}
+
+/* ── UTILS ── */
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function closeM(id){document.getElementById(id).classList.remove('active')}
+function openM(id){document.getElementById(id).classList.add('active')}
+function toast(msg,type='ok'){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.className=`toast ${type} show`;
+  clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2800);
+}
+function fmtDate(iso){if(!iso)return'—';return new Date(iso).toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit',year:'2-digit'})}
+function fmtDateTime(iso){if(!iso)return'—';return new Date(iso).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function initials(name){return name.trim().split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)}
+function badgeCls(s){return s==='new'?'badge-new':s==='in_transit'?'badge-transit':'badge-done'}
+function badgeTxt(s){return s==='new'?'Новый':s==='in_transit'?'В пути':'Отгружен'}
+
+/* ── ROLE TOGGLE ── */
+function setRole(r){
+  document.getElementById('tab-mgr').classList.toggle('active',r==='manager');
+  document.getElementById('tab-adm').classList.toggle('active',r==='admin');
+  document.getElementById('pane-manager').style.display=r==='manager'?'':'none';
+  document.getElementById('pane-admin').style.display=r==='admin'?'':'none';
+}
+
+/* ── MANAGERS SELECT ── */
+async function loadManagersSelect(){
+  try{
+    managers=await api('GET','managers?order=name.asc');
+    const sel=document.getElementById('manager-select');
+    sel.innerHTML='<option value="">— выберите имя —</option>';
+    managers.forEach(m=>{sel.innerHTML+=`<option value="${m.id}" data-name="${m.name}">${m.name}</option>`});
+  }catch(e){toast('Ошибка загрузки','err')}
+}
+
+async function quickAddManager(){
+  const inp=document.getElementById('quick-mgr-input');
+  const name=inp.value.trim();
+  if(!name){toast('Введите имя','err');return}
+  try{
+    await api('POST','managers',{name});
+    inp.value='';
+    toast(`Менеджер "${name}" добавлен`);
+    loadManagersSelect();
+  }catch(e){toast('Ошибка','err')}
+}
+
+/* ── LOGIN ── */
+function loginManager(){
+  const sel=document.getElementById('manager-select');
+  const id=sel.value;
+  const name=sel.options[sel.selectedIndex]?.dataset?.name;
+  if(!id){toast('Выберите имя','err');return}
+  user={role:'manager',id,name};
+  document.getElementById('mgr-label').textContent=name;
+  document.getElementById('f6').value=name;
+  show('screen-manager');
+  loadMgrOrders();
+}
+function loginAdmin(){
+  if(document.getElementById('admin-pw').value!==PASS){toast('Неверный пароль','err');return}
+  user={role:'admin',name:'Admin'};
+  show('screen-admin');
+  loadAdmOrders();
+  updateNotifBadge();
+}
+function logout(){
+  user=null;
+  document.getElementById('admin-pw').value='';
+  show('screen-login');
+  setRole('manager');
+}
+
+/* ── MANAGER ORDERS ── */
+async function loadMgrOrders(){
+  try{
+    orders=await api('GET',`orders?manager_id=eq.${user.id}&order=created_at.desc`);
+    renderMgrOrders();
+    updMgrStats();
+  }catch(e){document.getElementById('mgr-list').innerHTML=errHtml()}
+}
+function updMgrStats(){
+  document.getElementById('sm-all').textContent=orders.length;
+  document.getElementById('sm-tr').textContent=orders.filter(o=>o.status==='in_transit').length;
+  document.getElementById('sm-dn').textContent=orders.filter(o=>o.status==='delivered').length;
+}
+function mgrFilter(f,btn){
+  mgrFilt=f;
+  document.querySelectorAll('#screen-manager .filt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderMgrOrders();
+}
+function renderMgrOrders(){
+  const q=(document.getElementById('mgr-search').value||'').toLowerCase();
+  let rows=mgrFilt==='all'?orders:orders.filter(o=>o.status===mgrFilt);
+  if(q) rows=rows.filter(o=>
+    (o.direction||'').toLowerCase().includes(q)||
+    (o.order_number||'').toLowerCase().includes(q)
+  );
+  const el=document.getElementById('mgr-list');
+  el.innerHTML=rows.length?rows.map(o=>cardHtml(o,false)).join(''):emptyHtml('Заявок нет','Нажмите + чтобы создать первую');
+}
+
+/* ── ADMIN ORDERS ── */
+async function loadAdmOrders(){
+  try{
+    orders=await api('GET','orders?order=created_at.desc');
+    renderAdmOrders();
+    updAdmStats();
+  }catch(e){document.getElementById('adm-list').innerHTML=errHtml()}
+}
+function updAdmStats(){
+  document.getElementById('sa-all').textContent=orders.length;
+  document.getElementById('sa-tr').textContent=orders.filter(o=>o.status==='in_transit').length;
+  document.getElementById('sa-dn').textContent=orders.filter(o=>o.status==='delivered').length;
+}
+function admFilter(f,btn){
+  admFilt=f;
+  document.querySelectorAll('#atab-orders .filt').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderAdmOrders();
+}
+function renderAdmOrders(){
+  const q=(document.getElementById('adm-search').value||'').toLowerCase();
+  let rows=admFilt==='all'?orders:orders.filter(o=>o.status===admFilt);
+  if(q) rows=rows.filter(o=>
+    (o.direction||'').toLowerCase().includes(q)||
+    (o.order_number||'').toLowerCase().includes(q)
+  );
+  const el=document.getElementById('adm-list');
+  el.innerHTML=rows.length?rows.map(o=>cardHtml(o,true)).join(''):emptyHtml('Заявок нет','');
+}
+
+/* ── CARD HTML ── */
+function trucksHtml(o){
+  const req=o.trucks_required||1;
+  const done=o.trucks_assigned||0;
+  const pct=Math.min(100,Math.round(done/req*100));
+  const cls=done===0?'empty':done>=req?'':'partial';
+  const nums = o.order_numbers && o.order_numbers.length
+    ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">${o.order_numbers.map(n=>`<span style="font-family:monospace;font-size:10px;font-weight:700;background:rgba(37,99,235,.15);color:#7ba7ff;padding:2px 7px;border-radius:4px">${n}</span>`).join('')}</div>`
+    : '';
+  return `
+    <div class="trucks-row">
+      <span class="trucks-label">🚛 Машины</span>
+      <div class="trucks-bar"><div class="trucks-fill ${cls}" style="width:${pct}%"></div></div>
+      <span class="trucks-count ${done>=req?'full':done>0?'partial':''}">${done}/${req}</span>
+    </div>${nums}`;
+}
+function cardHtml(o,isAdmin){
+  const shortId=o.id.slice(0,8).toUpperCase();
+  const bc=badgeCls(o.status);
+  const bt=badgeTxt(o.status);
+  const numBadge=o.order_number?`<span class="order-num-badge">${o.order_number}</span>`:'';
+  return `
+<div class="ocard">
+  <div class="ocard-top">
+    <div>
+      <div class="ocard-num">SMZ-${shortId} ${numBadge}</div>
+      <div class="ocard-dir">${o.direction}</div>
+      ${trucksHtml(o)}
+    </div>
+    <span class="badge ${bc}"><span class="badge-dot"></span>${bt}</span>
+  </div>
+  <div class="ocard-grid">
+    <div class="ocard-field"><div class="ofield-lbl">Растаможка</div><div class="ofield-val">${o.customs}</div></div>
+    <div class="ocard-field"><div class="ofield-lbl">Срок поставки</div><div class="ofield-val">${o.delivery_date}</div></div>
+    <div class="ocard-field"><div class="ofield-lbl">Спецификация</div><div class="ofield-val">${o.specification}</div></div>
+    <div class="ocard-field"><div class="ofield-lbl">Цена доставки</div><div class="ofield-val">${o.delivery_price}</div></div>
+  </div>
+  <div class="ocard-foot">
+    <div class="ocard-mgr"><div class="mgr-avatar">${initials(o.manager_name)}</div><span>${o.manager_name}</span></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="ocard-date">${fmtDate(o.created_at)}</span>
+      ${isAdmin?`<button class="btn btn-ghost btn-sm" onclick="openEdit('${o.id}')">Изменить</button>`:''}
+    </div>
+  </div>
+</div>`;
+}
+
+/* ── NEW ORDER ── */
+function openNewOrder(){
+  ['f1','f2','f3','f4','f5'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-trucks').value='';
+  openM('m-new');
+  setTimeout(()=>document.getElementById('f1').focus(),300);
+}
+async function saveOrder(){
+  const dir=document.getElementById('f1').value.trim();
+  const trucks=parseInt(document.getElementById('f-trucks').value)||1;
+  const customs=document.getElementById('f2').value.trim();
+  const spec=document.getElementById('f3').value.trim();
+  const date=document.getElementById('f4').value.trim();
+  const price=document.getElementById('f5').value.trim();
+  if(!dir||!customs||!spec||!date||!price){toast('Заполните все поля','err');return}
+  const btn=document.getElementById('btn-save');
+  btn.disabled=true;btn.textContent='Создание...';
+  try{
+    const res=await api('POST','orders',{
+      direction:dir,customs,specification:spec,
+      delivery_date:date,delivery_price:price,
+      trucks_required:trucks,trucks_assigned:0,
+      manager_id:user.id,manager_name:user.name,
+      status:'new'
+    });
+    closeM('m-new');
+    toast('Заявка создана');
+    // Notify admin
+    const msg=`📋 <b>Новая заявка</b>\n\n🚚 <b>${dir}</b>\n👤 Менеджер: ${user.name}\n🚛 Машин: ${trucks}\n📦 ${spec}\n📅 ${date}\n💰 ${price}`;
+    addNotif(`Новая заявка от ${user.name}: ${dir}`, '📋');
+    tgNotify(msg);
+    loadMgrOrders();
+  }catch(e){toast('Ошибка сохранения','err')}
+  finally{btn.disabled=false;btn.textContent='Создать заявку'}
+}
+
+/* ── EDIT ORDER ── */
+let editOrderNums = []; // array of order number strings
+
+function pickStatus(s){
+  editStatus=s;
+  document.getElementById('sopt-new').className='sopt';
+  document.getElementById('sopt-transit').className='sopt';
+  document.getElementById('sopt-done').className='sopt';
+  const map={new:'sopt-new',in_transit:'sopt-transit',delivered:'sopt-done'};
+  const cls={new:'s-new',in_transit:'s-transit',delivered:'s-done'};
+  document.getElementById(map[s]).className=`sopt ${cls[s]}`;
+}
+
+function renderOrderNums(){
+  const req = parseInt(document.getElementById('e-trucks').value)||1;
+  const done = editOrderNums.length;
+  const remaining = Math.max(0, req - done);
+  const counter = document.getElementById('trucks-counter');
+  counter.textContent = `закрыто ${done} из ${req} · осталось ${remaining}`;
+  counter.style.color = done >= req ? 'var(--done)' : done > 0 ? 'var(--transit)' : 'var(--text2)';
+
+  const list = document.getElementById('order-nums-list');
+  if(!editOrderNums.length){
+    list.innerHTML = '<div style="font-size:12px;color:var(--text3);padding:4px 0">Нет добавленных номеров</div>';
+    return;
+  }
+  list.innerHTML = editOrderNums.map((num,i)=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;
+      background:var(--card2);border:1px solid var(--border);border-radius:6px;
+      padding:7px 10px;margin-bottom:6px">
+      <span style="font-family:monospace;font-size:13px;font-weight:600;color:var(--text);letter-spacing:.5px">${num}</span>
+      <button onclick="removeOrderNum(${i})" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:16px;line-height:1;padding:0 2px">×</button>
+    </div>`).join('');
+
+  // auto-set status to in_transit if any nums added
+  if(editOrderNums.length > 0 && editStatus === 'new'){
+    pickStatus('in_transit');
+  }
+  // auto-set delivered if all trucks closed
+  if(done >= req && req > 0){
+    pickStatus('delivered');
+  }
+}
+
+function addOrderNum(){
+  const inp = document.getElementById('e-ordernum-input');
+  const val = inp.value.trim();
+  if(!val){ toast('Введите номер','err'); return; }
+  if(editOrderNums.includes(val)){ toast('Такой номер уже добавлен','err'); return; }
+  const req = parseInt(document.getElementById('e-trucks').value)||1;
+  if(editOrderNums.length >= req){ toast(`Уже закрыто ${req} из ${req} машин`,'err'); return; }
+  editOrderNums.push(val);
+  inp.value='';
+  inp.focus();
+  renderOrderNums();
+}
+
+function removeOrderNum(i){
+  editOrderNums.splice(i,1);
+  renderOrderNums();
+}
+
+function openEdit(id){
+  const o=orders.find(x=>x.id===id);
+  if(!o)return;
+  editId=id;
+  editOrderNums = o.order_numbers ? [...o.order_numbers] : [];
+  pickStatus(o.status);
+  document.getElementById('e1').value=o.direction;
+  document.getElementById('e-trucks').value=o.trucks_required||1;
+  document.getElementById('e2').value=o.customs;
+  document.getElementById('e3').value=o.specification;
+  document.getElementById('e4').value=o.delivery_date;
+  document.getElementById('e5').value=o.delivery_price;
+  document.getElementById('e-ordernum-input').value='';
+  renderOrderNums();
+  openM('m-edit');
+}
+
+async function updateOrder(){
+  const oldOrder=orders.find(x=>x.id===editId);
+  const trucksRequired=parseInt(document.getElementById('e-trucks').value)||1;
+  const trucksAssigned=editOrderNums.length;
+
+  let newStatus=editStatus;
+
+  try{
+    await api('PATCH',`orders?id=eq.${editId}`,{
+      status:newStatus,
+      order_numbers:editOrderNums,
+      trucks_assigned:trucksAssigned,
+      trucks_required:trucksRequired,
+      direction:document.getElementById('e1').value.trim(),
+      customs:document.getElementById('e2').value.trim(),
+      specification:document.getElementById('e3').value.trim(),
+      delivery_date:document.getElementById('e4').value.trim(),
+      delivery_price:document.getElementById('e5').value.trim(),
+    });
+
+    if(oldOrder && oldOrder.status !== newStatus){
+      const dir=document.getElementById('e1').value.trim();
+      const statusTxt=badgeTxt(newStatus);
+      const numsStr = editOrderNums.length ? `\n🔢 Номера: ${editOrderNums.join(', ')}` : '';
+      const msg=`🔄 <b>Статус обновлён</b>\n\n🚚 ${dir}\n📌 Статус: <b>${statusTxt}</b>${numsStr}\n🚛 Машин закрыто: ${trucksAssigned}/${trucksRequired}`;
+      addNotif(`Статус "${dir}" → ${statusTxt} (${trucksAssigned}/${trucksRequired} машин)`, '🔄');
+      tgNotify(msg);
+    }
+
+    closeM('m-edit');
+    toast('Заявка обновлена');
+    loadAdmOrders();
+  }catch(e){toast('Ошибка обновления','err')}
+}
+async function deleteOrder(){
+  if(!confirm('Удалить заявку? Это действие нельзя отменить.'))return;
+  try{
+    const o=orders.find(x=>x.id===editId);
+    await api('DELETE',`orders?id=eq.${editId}`);
+    closeM('m-edit');
+    toast('Заявка удалена');
+    if(o){
+      addNotif(`Заявка удалена: ${o.direction}`,'🗑');
+      tgNotify(`🗑 <b>Заявка удалена</b>\n\n🚚 ${o.direction}\n👤 ${o.manager_name}`);
+    }
+    loadAdmOrders();
+  }catch(e){toast('Ошибка удаления','err')}
+}
+
+/* ── EXPORT EXCEL ── */
+function exportExcel(){
+  if(!orders.length){toast('Нет данных для экспорта','err');return}
+  const rows=orders.map(o=>({
+    'Направление': o.direction,
+    'Растаможка': o.customs,
+    'Спецификация': o.specification,
+    'Срок поставки': o.delivery_date,
+    'Цена доставки': o.delivery_price,
+    'Машин требуется': o.trucks_required||1,
+    'Машин закрыто': o.trucks_assigned||0,
+    'Номера заявок': (o.order_numbers||[]).join(', '),
+    'Менеджер': o.manager_name,
+    'Статус': badgeTxt(o.status),
+    'Дата создания': fmtDate(o.created_at),
+  }));
+  const ws=XLSX.utils.json_to_sheet(rows);
+  ws['!cols']=[{wch:18},{wch:25},{wch:18},{wch:25},{wch:14},{wch:16},{wch:16},{wch:16},{wch:16},{wch:12},{wch:14}];
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,'Заявки');
+  const date=new Date().toLocaleDateString('ru-RU').replace(/\./g,'-');
+  XLSX.writeFile(wb,`SMZ_Заявки_${date}.xlsx`);
+  toast('Excel скачан');
+}
+
+/* ── ADMIN TABS ── */
+function aTab(tab,btn){
+  document.querySelectorAll('.atab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('atab-orders').style.display=tab==='orders'?'':'none';
+  document.getElementById('atab-notifs').style.display=tab==='notifs'?'':'none';
+  document.getElementById('atab-managers').style.display=tab==='managers'?'':'none';
+  if(tab==='managers')loadAdmManagers();
+  if(tab==='notifs')renderNotifs();
+}
+
+/* ── MANAGERS (ADMIN) ── */
+async function loadAdmManagers(){
+  try{
+    const mgrs=await api('GET','managers?order=name.asc');
+    managers=mgrs;
+    document.getElementById('mgr-count').textContent=mgrs.length+' чел.';
+    const allOrds=await api('GET','orders?select=manager_id,trucks_required,trucks_assigned');
+    const cnt={};
+    const closed={};
+    const remaining={};
+    allOrds.forEach(o=>{
+      cnt[o.manager_id]=(cnt[o.manager_id]||0)+1;
+      closed[o.manager_id]=(closed[o.manager_id]||0)+(o.trucks_assigned||0);
+      remaining[o.manager_id]=(remaining[o.manager_id]||0)+Math.max(0,(o.trucks_required||1)-(o.trucks_assigned||0));
+    });
+    const list=document.getElementById('adm-mgr-list');
+    if(!mgrs.length){list.innerHTML=emptyHtml('Нет менеджеров','Добавьте первого менеджера ниже');return}
+    list.innerHTML=mgrs.map(m=>`
+      <div class="mgr-row" style="flex-wrap:wrap;gap:10px">
+        <div class="mgr-info" style="flex:1;min-width:0">
+          <div class="mgr-av">${initials(m.name)}</div>
+          <div style="min-width:0">
+            <div class="mgr-name">${m.name}</div>
+            <div class="mgr-cnt">${cnt[m.id]||0} заявок</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;flex-shrink:0">
+          <div style="text-align:center">
+            <div style="font-size:16px;font-weight:800;color:var(--done)">${closed[m.id]||0}</div>
+            <div style="font-size:10px;color:var(--text2);white-space:nowrap">Закрыто</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:16px;font-weight:800;color:var(--transit)">${remaining[m.id]||0}</div>
+            <div style="font-size:10px;color:var(--text2);white-space:nowrap">Осталось</div>
+          </div>
+          <button class="btn btn-danger btn-sm" data-mgr-id="${m.id}">Удалить</button>
+        </div>
+      </div>`).join('');
+    list.querySelectorAll('.btn-danger[data-mgr-id]').forEach(btn=>{
+      btn.addEventListener('click',function(){
+        const id=this.getAttribute('data-mgr-id');
+        const mgr=managers.find(x=>x.id===id||x.id==id);
+        const name=mgr?mgr.name:id;
+        deleteManager(id,name);
+      });
+    });
+  }catch(e){toast('Ошибка загрузки','err')}
+}
+async function addManager(){
+  const name=document.getElementById('new-mgr-name').value.trim();
+  if(!name){toast('Введите имя','err');return}
+  try{
+    await api('POST','managers',{name});
+    document.getElementById('new-mgr-name').value='';
+    toast(`Менеджер "${name}" добавлен`);
+    loadAdmManagers();loadManagersSelect();
+  }catch(e){toast('Ошибка','err')}
+}
+async function deleteManager(id,name){
+  if(!confirm(`Удалить менеджера "${name}"?`))return;
+  try{
+    const r=await fetch(SB+'/rest/v1/managers?id=eq.'+id,{
+      method:'DELETE',
+      headers:{apikey:KEY,Authorization:`Bearer ${KEY}`,'Content-Type':'application/json',Prefer:'return=minimal'}
+    });
+    if(!r.ok){const t=await r.text();throw new Error(t)}
+    toast('Менеджер удалён');
+    loadAdmManagers();loadManagersSelect();
+  }catch(e){console.error(e);toast('Ошибка удаления: '+e.message,'err')}
+}
+
+/* ── HTML HELPERS ── */
+function emptyHtml(txt,sub){return`<div class="empty"><div class="empty-icon">📭</div><div class="empty-txt">${txt}</div>${sub?`<div class="empty-sub">${sub}</div>`:''}</div>`}
+function errHtml(){return`<div class="empty"><div class="empty-icon">⚠️</div><div class="empty-txt">Ошибка загрузки</div><div class="empty-sub">Проверьте подключение</div></div>`}
+
+/* ── CLOSE ON OVERLAY ── */
+document.querySelectorAll('.moverlay').forEach(el=>{
+  el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('active')});
+});
+
+/* ── INIT ── */
+loadManagersSelect();
+updateNotifBadge();
+</script>
+</body>
+</html>
